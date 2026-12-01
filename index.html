@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dock, Lock, and Turn</title>
+  <meta name="description" content="A docking-first aerial manipulator: a hexacopter lands on a pipe, self-locks with a passive touchdown-actuated gripper, and turns a valve on a mechanically anchored body. Hardware prototype plus a calibrated Isaac Sim digital twin.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d0f13" media="(prefers-color-scheme: dark)">
+  <!-- Social cards: replace with absolute URLs once the GitHub Pages address is known -->
+  <meta property="og:title" content="Dock, Lock, and Turn: A Passive Pipe-Docking Aerial Manipulator for Valve Operation and Its Open Isaac Sim Digital Twin">
+  <meta property="og:description" content="Docking-first aerial manipulation: land, passively self-lock on the pipe, then turn the valve.">
+  <meta property="og:image" content="assets/img/teaser_poster.jpg">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='21' r='8' fill='%238c96a2'/%3E%3Cpath d='M9 4 L23 4 M16 4 L16 12 M8 12 L24 12 M9 12 C5 18 6 25 11 28 M23 12 C27 18 26 25 21 28' stroke='%23cf2785' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/img/teaser_poster.jpg" as="image">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script defer src="assets/js/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Inline SVG icon sprite (no icon font) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-paper" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+    <symbol id="i-github" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="M17 10l5-3v10l-5-3z"/></symbol>
+    <symbol id="i-bib" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H7a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2 2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h1M16 3h1a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2 2 2 0 0 0-2 2v4a2 2 0 0 1-2 2h-1"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 16.5v-5M12 8h.01"/></symbol>
+    <symbol id="i-ruler" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17 17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></symbol>
+  </defs>
+</svg>
+
+<nav class="topnav" aria-label="Sections">
+  <div class="wrap">
+    <a class="brand" href="#top">Aerial Valve Manipulator</a>
+    <ul>
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#concept">Concept</a></li>
+      <li><a href="#gripper">Gripper</a></li>
+      <li><a href="#twin">Digital twin</a></li>
+      <li><a href="#guidance">Guidance</a></li>
+      <li><a href="#results">Results</a></li>
+      <li><a href="#real">Real world</a></li>
+      <li><a href="#reproduce">Reproduce</a></li>
+      <li><a href="#bibtex">BibTeX</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main">
+<!-- ===================== 1. HERO ===================== -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <span class="venue">arXiv preprint &middot; 2026</span>
+    <h1><span class="hl">Dock, Lock, and Turn</span>: A Passive Pipe-Docking Aerial Manipulator for Valve Operation and Its Open Isaac Sim Digital Twin</h1>
+    <p class="authors">
+      <span>Sasanka Kuruppu Arachchige</span>
+      <span>Wudith W. Niyagama</span>
+      <span>A. K. K. Maleesha</span>
+      <span>Thilina Dulantha Lalitharathne</span>
+    </p>
+    <p class="affil">Department of Mechanical Engineering, University of Moratuwa, Sri Lanka</p>
+
+    <div class="btns">
+      <!-- TODO: replace XXXX.XXXXX with the arXiv id -->
+      <a class="btn" href="https://arxiv.org/abs/XXXX.XXXXX"><svg aria-hidden="true"><use href="#i-paper"/></svg>Paper <span class="tag">arXiv</span></a>
+      <!-- TODO: replace with the public code repository -->
+      <a class="btn" href="https://github.com/SasaKuruppuarachchi/avm-twin"><svg aria-hidden="true"><use href="#i-github"/></svg>Code</a>
+      <a class="btn" href="#video"><svg aria-hidden="true"><use href="#i-video"/></svg>Video</a>
+      <a class="btn ghost" href="#bibtex"><svg aria-hidden="true"><use href="#i-bib"/></svg>BibTeX</a>
+    </div>
+
+    <div class="teaser" id="teaser">
+      <video autoplay muted loop playsinline preload="metadata" poster="assets/img/teaser_poster.jpg" aria-label="Teaser: the aerial manipulator docked on a pipe next to an emergency isolation valve">
+        <source src="assets/video/teaser.mp4" type="video/mp4" data-placeholder onerror="document.getElementById('teaser').classList.add('missing')">
+      </video>
+      <span class="badge">teaser video pending: assets/video/teaser.mp4</span>
+    </div>
+    <p class="teaser-cap">The vehicle docked on a 90&nbsp;mm process pipe beside an emergency isolation valve, rendered in the Isaac&nbsp;Sim digital twin.</p>
+  </div>
+</header>
+
+<!-- ===================== 2. TL;DR + ABSTRACT ===================== -->
+<section id="overview">
+  <div class="wrap">
+    <div class="tldr">
+      <p><strong>TL;DR</strong> &mdash; The core of this work is a <b>passive pipe-docking mechanism</b>: two crossed-arm, pin-in-slot clamps that close under the vehicle's own weight at touchdown and stay locked until the thrust exceeds the weight, with no clamping motor and no sensor.
+      It lets our 3.3&nbsp;kg hexacopter dock on the pipe beside a valve and turn the handwheel with a compact two-DOF, three-jaw end effector while the rotors are off, so the reaction torque goes into the pipe instead of into the attitude controller.
+      On hardware we validate the clamp's holding capacity and the landing&ndash;locking&ndash;release cycle, including fully autonomous pipe landings (2 of 25 locked under GNSS position hold).
+      An open Isaac&nbsp;Sim digital twin, calibrated against the bench flip test, characterises the mechanism: how precisely the vehicle must land, how it must be controlled while the weight transfers, and how much torque it can anchor.</p>
+    </div>
+    <div class="abstract">
+      <span class="eyebrow">Abstract</span>
+      <p>Turning a manual valve from a hovering multirotor is hard: the rotors must stay on, and the small yaw authority must resist the reaction torque. We present a passive, load-actuated pipe-docking mechanism: two crossed-arm, pin-in-slot clamps under a 3.3&nbsp;kg hexacopter close around the pipe under the vehicle's weight, with no actuator or sensor, and stay locked until the thrust exceeds the weight, so that a two-DOF three-jaw end effector can turn the handwheel with the rotors off. On the bench, one clamp resisted flip torques of 851&ndash;1405&nbsp;N&nbsp;mm under 1&ndash;2&nbsp;kg loads. In flight, the vehicle landed on a pipe, locked, and released on every take-off from the locked state, but autonomous landings under GNSS position hold locked in only 2 of 25 attempts. To characterise the mechanism, we release an open NVIDIA Isaac&nbsp;Sim digital twin with exact clamp loop closures, bench-calibrated contact, and rendered AprilTag perception. It shows that the clamps capture the pipe only within &plusmn;22.5&nbsp;mm, that the vehicle must be stabilised as an inverted pendulum about the pipe while its weight transfers, and that the clamps open once the thrust reaches 1.32 times the weight. This capture requirement is out of reach of GNSS (0&nbsp;% lock in 20 simulated runs). We therefore propose time-aligned, capture-gated (TACG) landing guidance: it fuses each AprilTag fix with the inertial estimate at the fix's capture time, rejects outliers, descends inside a funnel that ends within the capture window, and goes around when the clamps do not lock. In simulation, TACG locks in 100&nbsp;% of runs, and in 88&nbsp;% at the prototype's 0.45&nbsp;s camera latency, where the prototype's two algorithms lock in 48&nbsp;% and 55&nbsp;%. An ablation attributes most of this gain to the lock-verified go-around, which the passive release makes cheap. Hardware verification of TACG is future work. Docked, the vehicle anchors at least 81 times more reaction torque about the valve axis than hover yaw allows and turns the valve with 44 times less power, up to a jaw-friction limit of 2.0&ndash;3.5&nbsp;N&nbsp;m.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 3. CONCEPT ===================== -->
+<!-- ===================== VIDEO ===================== -->
+<section id="video">
+  <div class="wrap">
+    <span class="eyebrow">Video</span>
+    <h2>Paper video</h2>
+    <p class="lead">Hardware prototype and the Isaac&nbsp;Sim digital twin: concept, clamp kinematics, bench validation, the autonomous mission in simulation, and real vs. simulated release.</p>
+    <figure style="margin-top:20px">
+      <div class="media r16x9">
+        <video controls preload="metadata" playsinline poster="assets/img/teaser_poster.jpg" style="width:100%;height:100%;object-fit:contain;background:#000">
+          <source src="assets/video/paper_video_720p.mp4" type="video/mp4">
+        </video>
+      </div>
+      <figcaption>2 min 15 s. Footage labelled REAL PROTOTYPE comes from the hardware; ISAAC SIM footage is rendered from the open digital twin. On hardware, 2 of 25 fully autonomous pipe landings locked.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="concept">
+  <div class="wrap">
+    <span class="eyebrow">Concept</span>
+    <h2>Docking-first manipulation</h2>
+    <p class="lead">Hover-only valve turning has to fight the valve's reaction torque with rotor thrust and body yaw, which costs power, puts rotor wash on the target and caps the torque a battery-powered vehicle can apply. We split the mission instead: fly, dock, then manipulate, so that the high-torque phase happens on a body that is mechanically anchored to the plant.</p>
+
+    <div class="steps">
+      <article class="step">
+        <div class="media contain"><img class="zoomable" src="assets/img/aruco_detection.jpg" alt="Downward camera views with an AprilTag marker detected on the landing target" loading="lazy" width="949" height="360"></div>
+        <div class="step-body">
+          <h3>Approach and align</h3>
+          <p>Coarse GNSS approach, then AprilTag-guided terminal correction from the downward camera: lateral error first, then heading, then a controlled descent onto the pipe.</p>
+        </div>
+      </article>
+      <article class="step">
+        <div class="media contain"><img class="zoomable" src="assets/img/gripper_passive_states.jpg" alt="Bench sequence of the passive gripper: touch down, halfway gripped, fully gripped on a pipe" loading="lazy" width="997" height="348"></div>
+        <div class="step-body">
+          <h3>Touchdown self-locks</h3>
+          <p>The saddle lands on the pipe and the airframe's weight pushes the slider up. Through a crossed-arm pin-in-slot linkage this closes both jaws around the pipe. No motor, sensor or clamp command is involved.</p>
+        </div>
+      </article>
+      <article class="step">
+        <div class="media contain"><img class="zoomable" src="assets/img/valve_turner_sequence.jpg" alt="Three-jaw end effector engaging and rotating a red valve handwheel" loading="lazy" width="553" height="184"></div>
+        <div class="step-body">
+          <h3>Turn on an anchored body</h3>
+          <p>With rotors near idle, the two-DOF three-jaw end effector engages and rotates the handwheel. The reaction torque goes through the clamps into the pipe. Taking off unloads the slider, a spring reopens the jaws, and the vehicle leaves.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 4. PASSIVE GRIPPER ===================== -->
+<section id="gripper">
+  <div class="wrap">
+    <span class="eyebrow">Mechanism</span>
+    <h2>The passive gripper</h2>
+    <p class="lead">Two crossed arms pivot on the corners of a fixed aluminium bracket. Each arm's upper pin runs in a horizontal slot on the <em>opposite</em> side of a sliding wing piece that carries the concave saddle. When the saddle touches the pipe, the body keeps descending, the slider rises relative to the bracket by a stroke <i>s</i>, and the pins drag the arms around their pivots so that the jaws close underneath the pipe.</p>
+
+    <div class="gripper-figs">
+      <figure>
+        <div class="media contain cad"><img class="zoomable" src="assets/img/gripper_cad_drawing.jpg" alt="Original CAD drawing of the passive gripper: side and front views in the gripped (left) and released (right) states" loading="lazy" width="1600" height="911"></div>
+        <figcaption><b>Original CAD drawing.</b> Side and front views, gripped (left pair) and released (right pair).</figcaption>
+      </figure>
+      <figure>
+        <div class="media contain photo"><img class="zoomable" src="assets/img/gripper_real.jpg" alt="Photo of the built passive gripper with pink PLA jaws, aluminium bracket and carbon-fibre tube, in the released state" loading="lazy" width="900" height="1294"></div>
+        <figcaption><b>As built</b> (released): aluminium bracket, carbon-fibre tubes, PLA arms with rubber pads.</figcaption>
+      </figure>
+    </div>
+
+    <div class="widget" id="gripper-widget">
+      <div class="widget-canvas">
+        <span class="state" id="g-state" data-state="released" aria-live="polite">Released</span>
+        <svg id="gripper-svg" viewBox="-165 -298 330 500" role="img" aria-labelledby="g-title g-desc">
+          <title id="g-title">Front view of the passive gripper on a 90 mm pipe</title>
+          <desc id="g-desc">Interactive drawing. The slider stroke s moves from 0 (released) to 63 mm (gripped); the bracket and mount descend while the saddle rests on the pipe and the crossed arms close the jaws.</desc>
+        </svg>
+        <noscript><p style="padding:16px">Enable JavaScript to use the interactive gripper. Static sequence: see the &ldquo;Touchdown self-locks&rdquo; figure above.</p></noscript>
+      </div>
+      <div class="widget-panel">
+        <div>
+          <h3>Try it: the touchdown stroke</h3>
+          <p>Drag the slider. The pipe and saddle stay put; the airframe (mount, tube, bracket, pivots) sinks by <i>s</i> as its weight comes onto the pipe.</p>
+        </div>
+        <div>
+          <div class="slider-row">
+            <label for="g-s">s =</label>
+            <input type="range" id="g-s" min="0" max="63" step="0.5" value="0" aria-describedby="g-s-help">
+          </div>
+          <div class="slider-ends" id="g-s-help"><span>0 mm &middot; released</span><span>63 mm &middot; gripped</span></div>
+        </div>
+        <div class="ctrl-row">
+          <button class="chip-btn" id="g-play" type="button" aria-pressed="false"><svg aria-hidden="true"><use href="#i-play"/></svg><span>Animate</span></button>
+          <button class="chip-btn" id="g-geom" type="button" aria-pressed="true"><svg aria-hidden="true"><use href="#i-ruler"/></svg>Linkage geometry</button>
+        </div>
+        <dl class="readouts">
+          <div><dt>Slider stroke <i>s</i></dt><dd id="r-s">0.0 <small>mm</small></dd></div>
+          <div><dt>Arm angle &phi;</dt><dd id="r-phi">0.0 <small>&deg;</small></dd></div>
+          <div><dt>Slot pin |y|</dt><dd id="r-pin">94.0 <small>mm</small></dd></div>
+          <div><dt>Jaw-tip opening</dt><dd id="r-open">0 <small>mm</small></dd></div>
+        </dl>
+        <div class="eqn">sin &phi; = s / L<sub>1</sub> &nbsp;&middot;&nbsp; L<sub>1</sub> = 140&nbsp;mm &nbsp;&middot;&nbsp; pivots at y = &plusmn;46&nbsp;mm<br>pin |y| = L<sub>1</sub> cos &phi; &minus; 46 &nbsp;&middot;&nbsp; jaws rotate rigidly with &phi;</div>
+        <ul class="legend" aria-label="Legend">
+          <li><span class="sw" style="background:var(--g-alu)"></span>Fixed to airframe</li>
+          <li><span class="sw" style="background:var(--g-white)"></span>Slider + saddle</li>
+          <li><span class="sw" style="background:var(--g-arm)"></span>Crossed arms / jaws</li>
+          <li><span class="sw" style="background:var(--g-pipe)"></span>&Oslash;90 mm pipe</li>
+        </ul>
+      </div>
+    </div>
+    <p class="muted" style="font-size:.88rem;margin-top:12px">Geometry digitised 1:1 from the CAD drawing (pivot spacing, link length L<sub>1</sub>, slot extent 70&ndash;102&nbsp;mm, jaw centre-lines, saddle 97&nbsp;mm below the pin line). At <i>s</i>&nbsp;=&nbsp;63&nbsp;mm the pipe centre sits 79&nbsp;mm below the pivots. Same model as <code>avm/gripper_geom.py</code> in the code release.</p>
+  </div>
+</section>
+
+<!-- ===================== 5. DIGITAL TWIN ===================== -->
+<section id="twin">
+  <div class="wrap">
+    <span class="eyebrow">Simulation</span>
+    <h2>Isaac Sim digital twin</h2>
+    <p class="lead">We rebuilt the vehicle, the clamp and the valve station in NVIDIA Isaac&nbsp;Sim&nbsp;6.0.1 to run the full autonomous mission, from take-off through AprilTag-guided docking and valve turning to release. The mission is closed-loop on rendered camera images, and the clamp's contact model is fitted to hardware data.</p>
+    <ul class="feature-list">
+      <li><b>Vehicle:</b> hexacopter articulation with rotor lag, a PX4-style cascaded controller, wind gusts and a GNSS bias model.</li>
+      <li><b>Passive clamps:</b> two touchdown-actuated crossed-arm clamps rebuilt 1:1 from the original CAD drawing; each pin-in-slot is an exact loop-closing joint with clearance, and rubber-pad contact is calibrated against the bench flip test.</li>
+      <li><b>End effector:</b> two-DOF three-jaw valve turner, with an optional compliant XY float.</li>
+      <li><b>Valve:</b> fixed-base articulation with a saturated-friction stem drive (breakaway torque is configurable).</li>
+      <li><b>Perception:</b> RTX downward camera, AprilTag 36h11 markers (OpenCV detector) and IMU-aided PnP: reliable detection up to 2&nbsp;m above the docking pose, 2&ndash;4&nbsp;mm median horizontal error.</li>
+      <li><b>Mission:</b> state machine with four landing strategies (GNSS, the hardware algorithms A and B, and TACG with its lock-verified go-around) in an industrial scene with procedural textures and HDRI lighting.</li>
+    </ul>
+
+    <div class="grid g2" style="margin-top:30px">
+      <figure>
+        <div class="media r16x9"><img class="zoomable" src="assets/img/sim_wide_docked.jpg" alt="Wide render of the industrial pipe rack scene with the aerial manipulator docked on a pipe" loading="lazy" width="1400" height="788"></div>
+        <figcaption><b>Industrial scene.</b> Pipe rack, valve station and landing markers, with the vehicle docked.</figcaption>
+      </figure>
+      <figure>
+        <div class="media r16x9"><img class="zoomable" src="assets/img/sim_valve_docked.jpg" alt="Close render of the vehicle docked next to the ESV-104 emergency isolation valve" loading="lazy" width="1400" height="788"></div>
+        <figcaption><b>Docked at the valve.</b> Both clamps locked on the pipe beside emergency isolation valve ESV-104.</figcaption>
+      </figure>
+      <figure>
+        <div class="media r16x9">
+          <img src="assets/img/sim_clamp_closeup.jpg" alt="Close-up render of a passive clamp locked on the pipe" loading="lazy" data-placeholder onerror="this.parentNode.classList.add('missing')">
+          <div class="ph"><strong>Clamp close-up render</strong><code>assets/img/<wbr>sim_clamp_closeup.jpg</code></div>
+        </div>
+        <figcaption><b>Clamp close-up.</b> Jaws wrapped around the 90&nbsp;mm pipe after touchdown.</figcaption>
+      </figure>
+      <figure>
+        <div class="media r16x9">
+          <img src="assets/img/sim_onboard_aruco.jpg" alt="Onboard RTX downward camera frame with detected AprilTag markers" loading="lazy" data-placeholder onerror="this.parentNode.classList.add('missing')">
+          <div class="ph"><strong>Onboard camera frame</strong><code>assets/img/<wbr>sim_onboard_aruco.jpg</code></div>
+        </div>
+        <figcaption><b>Onboard view.</b> RTX downward camera with AprilTag detections used for terminal guidance.</figcaption>
+      </figure>
+    </div>
+
+    <div class="calib" id="calibration">
+      <div class="chart-wrap">
+        <div class="chart-head">
+          <h3>Clamp flip test: hardware vs simulation</h3>
+          <ul class="chart-legend">
+            <li><span class="sw" style="background:var(--series-1)"></span>Hardware</li>
+            <li><span class="sw" style="background:var(--series-2)"></span>Isaac Sim</li>
+          </ul>
+        </div>
+        <svg id="flip-chart" viewBox="0 0 560 300" role="img" aria-labelledby="flip-title"><title id="flip-title">Critical flip torque in N·mm at three vertical loads, hardware versus Isaac Sim</title></svg>
+        <div class="tooltip" id="flip-tip" role="status"></div>
+      </div>
+      <div>
+        <p style="color:var(--text-2);font-size:.95rem">A single clamp on a 90&nbsp;mm tube carries a vertical load <i>W</i>. Weight is added at the end of a horizontal lever until the clamp rolls off the pipe. The simulated rig repeats the protocol with a quasi-static force ramp. Slot binding friction and pad friction were fitted on a grid.</p>
+        <table class="data" id="flip-table">
+          <caption id="flip-caption">Critical flip torque, N&middot;mm.</caption>
+          <thead><tr><th scope="col">Load <i>W</i></th><th scope="col">Hardware</th><th scope="col">Isaac Sim</th><th scope="col">&Delta;</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <div class="stat" id="flip-stats"></div>
+      </div>
+      <!-- ============ EDIT HERE: flip-test calibration data (single source for the chart, table and stats) ============ -->
+      <script type="application/json" id="flip-data">
+      {
+        "unit": "N·mm",
+        "fit": "exact pin-in-slot linkage; pad μ = 0.65, slot stop 30 kN/m, end stop 66 mm",
+        "rows": [
+          { "load_kg": 1.0, "hardware": 851,  "sim": 991 },
+          { "load_kg": 1.5, "hardware": 1146, "sim": 1064 },
+          { "load_kg": 2.0, "hardware": 1405, "sim": 1162 }
+        ]
+      }
+      </script>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 5b. TACG GUIDANCE ===================== -->
+<section id="guidance">
+  <div class="wrap">
+    <span class="eyebrow">Method &middot; simulation-verified</span>
+    <h2>Time-aligned, capture-gated landing guidance</h2>
+    <p class="lead">The clamps capture the pipe only within &plusmn;22.5&nbsp;mm, but the prototype's AprilTag fixes arrive about 0.45&nbsp;s late, and applying them as if current costs centimetres. TACG treats each fix as a delayed correction of the inertial estimate and shapes the descent by what the clamps can capture: <b>(1)</b> each fix is compared with the INS estimate stored at its <em>capture</em> time; <b>(2)</b> bad fixes are gated out; <b>(3)</b> the vehicle descends only inside a funnel that ends at 20&nbsp;mm, inside the capture window; <b>(4)</b> if the sliders do not report lock 3.5&nbsp;s after touchdown, it goes around. TACG is verified in the Isaac&nbsp;Sim twin; hardware verification is future work.</p>
+    <figure style="margin-top:22px">
+      <div class="media contain" style="aspect-ratio: 2362 / 1056">
+        <img class="zoomable" src="assets/img/method_pipeline.png" alt="TACG guidance pipeline: AprilTag PnP, time alignment, gates, capture funnel, lock-verified go-around" loading="lazy" data-placeholder onerror="this.parentNode.classList.add('missing')">
+        <div class="ph"><strong>TACG pipeline</strong><span>figure coming soon</span><code>assets/img/<wbr>method_pipeline.png</code></div>
+      </div>
+      <figcaption><b>TACG pipeline.</b> (a) A fix delayed 0.45&nbsp;s and applied as if current errs by 4.5&nbsp;cm when the vehicle drifts at 10&nbsp;cm/s. (b, c) A twin mission: the first touchdown does not lock, the vehicle goes around, and the second touchdown locks.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ===================== 6. RESULTS ===================== -->
+<section id="results">
+  <div class="wrap">
+    <span class="eyebrow">Experiments</span>
+    <h2>Results</h2>
+    <p class="lead">All results below come from the Isaac&nbsp;Sim twin and are regenerated by <code>scripts/run_all.sh</code>. Valve-ready docking (locked and within the turner's 45&nbsp;mm along-pipe tolerance): GNSS only 0&nbsp;%, hardware algorithms A and B 55&nbsp;% each, TACG 100&nbsp;% (75&nbsp;% with the prototype's 0.45&nbsp;s vision latency). In a 40-run ablation at that latency, TACG locks in 88&nbsp;% against 48&nbsp;% and 55&nbsp;% for A and B; giving B the same lock-verified go-around lifts it to 90&nbsp;%, while time alignment, gates and funnel only raise the first-touchdown lock rate (62&nbsp;% vs 45&ndash;55&nbsp;%, not significant). The hardware's 2 of 25 autonomous landings under GNSS position hold are shown for reference. Docked turning needs 6.6&nbsp;W instead of 289&nbsp;W in hover.</p>
+    <div class="grid g3" style="margin-top:24px">
+      <figure>
+        <div class="media r4x3 contain">
+          <img class="zoomable" src="assets/img/results_landing_mc.png" alt="Landing Monte Carlo results" loading="lazy" data-placeholder onerror="this.parentNode.classList.add('missing')">
+          <div class="ph"><strong>Landing Monte Carlo</strong><span>figure coming soon</span><code>assets/img/<wbr>results_landing_mc.png</code></div>
+        </div>
+        <figcaption><b>How precisely must it land? Landing guidance, 20 runs per strategy.</b> Touchdown error at first contact, lock rate and valve-ready rate (95&nbsp;% Wilson intervals). Rendered camera, wind gusts &sigma;&nbsp;=&nbsp;0.6&nbsp;m/s, GNSS bias &sigma;&nbsp;=&nbsp;0.25&nbsp;m.</figcaption>
+      </figure>
+      <figure>
+        <div class="media r4x3 contain">
+          <img class="zoomable" src="assets/img/results_capture_envelope.png" alt="Capture envelope of the passive clamp" loading="lazy" data-placeholder onerror="this.parentNode.classList.add('missing')">
+          <div class="ph"><strong>Capture envelope</strong><span>figure coming soon</span><code>assets/img/<wbr>results_capture_envelope.png</code></div>
+        </div>
+        <figcaption><b>Capture envelope.</b> The clamps lock only within &plusmn;22.5&nbsp;mm across the pipe at &le;5&deg; heading error; the window closes at 15&ndash;20&deg; because the clamps are 242&nbsp;mm apart. One drop per cell.</figcaption>
+      </figure>
+      <figure>
+        <div class="media r4x3 contain">
+          <img class="zoomable" src="assets/img/results_hover_vs_docked.png" alt="Hover versus docked valve turning comparison" loading="lazy" data-placeholder onerror="this.parentNode.classList.add('missing')">
+          <div class="ph"><strong>Hover vs docked</strong><span>figure coming soon</span><code>assets/img/<wbr>results_hover_vs_docked.png</code></div>
+        </div>
+        <figcaption><b>Hover vs docked.</b> In hover (yaw authority 0.49&nbsp;N&nbsp;m) the airframe yaws ~30&deg; while turning up to 1&nbsp;N&nbsp;m and stalls from 2&nbsp;N&nbsp;m; docked, the clamps anchor &ge;40&nbsp;N&nbsp;m and turning is limited only by jaw&ndash;rim friction (2&ndash;3.5&nbsp;N&nbsp;m).</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 7. REAL WORLD ===================== -->
+<section id="real">
+  <div class="wrap">
+    <span class="eyebrow">Hardware</span>
+    <h2>Real-world experiments</h2>
+    <p class="lead">The 3.3&nbsp;kg prototype (Pixhawk 2.1 flight controller, Raspberry Pi 3B+ mission computer, up to 8&nbsp;min flight time) was flown through complete landing, locking and release cycles on a 90&nbsp;mm pipe.</p>
+    <div class="note" role="note">
+      <svg aria-hidden="true"><use href="#i-info"/></svg>
+      <p><b>What the hardware shows, and what it does not.</b> The prototype landed on the pipe both under a safety pilot and <b>fully autonomously</b>, but autonomous landings relied on ArduPilot's GNSS position hold and locked in only <b>2 of 25 attempts</b> (8&nbsp;%, 95&nbsp;% CI 2&ndash;25&nbsp;%), mainly because of the low-cost flight hardware and poor GNSS position quality. Marker-guided landing on a flat pad improved precision from a 43&nbsp;cm to a 23&nbsp;cm circle, still about five times wider than the clamps' &plusmn;22.5&nbsp;mm capture window. The passive locking, the locked-state stability and the release/take-off shown here are hardware results. <b>Reliable autonomous docking (100&nbsp;% in 20 rendered-vision runs) is a simulation result</b> (see the digital twin above).</p>
+    </div>
+
+    <figure style="margin-top:22px">
+      <div class="media r16x9">
+        <video controls muted playsinline preload="none" poster="assets/img/real_release_takeoff_poster.jpg">
+          <source src="assets/video/real_release_takeoff.mp4" type="video/mp4">
+        </video>
+      </div>
+      <figcaption><b>Release and take-off (hardware, real time).</b> The vehicle starts locked on the pipe with rotors spinning, lifts off, the jaws spring open, and it climbs away. The insets show synchronised side and end-on views. The safety net is held by an operator.</figcaption>
+    </figure>
+
+    <figure style="margin-top:22px">
+      <div class="media r16x9">
+        <video controls muted playsinline preload="none" poster="assets/img/real_pipe_landing_poster.jpg">
+          <source src="assets/video/real_pipe_landing.mp4" type="video/mp4">
+        </video>
+      </div>
+      <figcaption><b>Fully autonomous pipe landing (hardware, real time, &ldquo;attempt&nbsp;6&rdquo;).</b> Descent onto the pipe seen from the main camera and the synchronised side and end-on insets. This is one of the 2 of 25 autonomous attempts that locked; horizontal control relied on ArduPilot's GNSS position hold, which is why the digital twin asks how precisely the vehicle must land for the clamps to capture the pipe.</figcaption>
+    </figure>
+
+    <div class="grid g3" style="margin-top:26px">
+      <figure>
+        <div class="media r16x9"><img class="zoomable" src="assets/img/real_locked_on_pipe.jpg" alt="Hexacopter perched and locked on the pipe" loading="lazy" width="1280" height="720"></div>
+        <figcaption><b>Locked.</b> Both clamps closed around the pipe.</figcaption>
+      </figure>
+      <figure>
+        <div class="media r16x9"><img class="zoomable" src="assets/img/real_locked_multiview.jpg" alt="Locked state seen from three synchronised cameras" loading="lazy" width="1280" height="720"></div>
+        <figcaption><b>Three views.</b> Inset at top right: end-on along the pipe, with the jaws wrapped around it.</figcaption>
+      </figure>
+      <figure>
+        <div class="media r16x9"><img class="zoomable" src="assets/img/real_release_liftoff.jpg" alt="Vehicle lifting off from the pipe" loading="lazy" width="1280" height="720"></div>
+        <figcaption><b>Lift-off.</b> The clamps leave the pipe as thrust unloads the slider.</figcaption>
+      </figure>
+      <figure>
+        <div class="media r16x9"><img class="zoomable" src="assets/img/real_release_jaws_open.jpg" alt="Jaws open just after release" loading="lazy" width="1280" height="720"></div>
+        <figcaption><b>Released.</b> The return spring reopens the jaws.</figcaption>
+      </figure>
+      <figure>
+        <div class="media r16x9"><img class="zoomable" src="assets/img/real_takeoff_hover.jpg" alt="Vehicle hovering after take-off" loading="lazy" width="1280" height="720"></div>
+        <figcaption><b>Free flight.</b> Hover after the locked-state take-off.</figcaption>
+      </figure>
+      <figure>
+        <div class="media r16x9"><img class="zoomable" src="assets/img/real_descent_jaws_open.jpg" alt="Vehicle descending with jaws open" loading="lazy" width="1280" height="720"></div>
+        <figcaption><b>Descent.</b> Jaws open and ready for the next touchdown.</figcaption>
+      </figure>
+    </div>
+
+    <figure style="margin-top:26px">
+      <div class="media r3x1 contain"><img class="zoomable" src="assets/img/real_landing_lock_sequence.jpg" alt="Three frames of the hexacopter landing on the pipe and locking" loading="lazy" width="1094" height="366"></div>
+      <figcaption><b>Landing and passive locking on the pipe.</b> Once the saddle touches the pipe, the vehicle's weight closes the jaws with no actuator.</figcaption>
+    </figure>
+
+    <div class="grid g2" style="margin-top:26px">
+      <figure>
+        <div class="media r4x3 contain"><img class="zoomable" src="assets/img/real_full_assembly.jpg" alt="Integrated aerial manipulator docked on a pipe beside a valve" loading="lazy" width="919" height="629"></div>
+        <figcaption><b>Integrated prototype</b> on the valve test rig: two passive clamps and the three-jaw valve turner in between.</figcaption>
+      </figure>
+      <figure>
+        <div class="media r4x3"><img class="zoomable" src="assets/img/flip_test_setup.jpg" alt="Flip-test bench: clamp on a pipe with a lever and slotted weights" loading="lazy" width="784" height="587"></div>
+        <figcaption><b>Flip-test bench</b> used for the hardware side of the calibration: lever plus dead weights against one clamp.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 8. REPRODUCE ===================== -->
+<section id="reproduce">
+  <div class="wrap">
+    <span class="eyebrow">Code</span>
+    <h2>Reproduce</h2>
+    <p class="lead">Everything runs through Isaac Sim's bundled Python interpreter. Results are written as JSON under <code>results/</code>.</p>
+    <ul class="reqs">
+      <li><b>Isaac Sim 6.0.1</b>Standalone install; scripts call <code>~/isaacsim/python.sh</code>.</li>
+      <li><b>NVIDIA RTX GPU</b>Needed for the RTX camera that the vision-in-the-loop mission uses.</li>
+      <li><b>Python deps</b>NumPy and OpenCV with <code>cv2.aruco</code> (AprilTag 36h11 dictionary), inside the Isaac Sim Python.</li>
+    </ul>
+    <div class="code">
+      <button class="copy" type="button" data-copy="repro-code"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button>
+<pre id="repro-code"><span class="c"># clone (TODO: replace with the public repository)</span>
+git clone https://github.com/SasaKuruppuarachchi/avm-twin.git && cd avm-twin
+
+<span class="c"># full autonomous mission: approach, AprilTag guidance on rendered images, passive docking, valve turn, release</span>
+~/isaacsim/python.sh scripts/run_mission.py --strategy proposed --vision render
+<span class="c">#   strategies: gnss | baseline | funnel | proposed; options: --env industrial --wind 1.0 --seed 3 --turns 2</span>
+~/isaacsim/python.sh scripts/run_mission.py --strategy proposed --vision render --env industrial --wind 1.0 --seed 3
+
+<span class="c"># Exp. 1: clamp flip test (hardware replica) at 1.0 / 1.5 / 2.0 kg</span>
+~/isaacsim/python.sh scripts/exp1_flip_test.py --loads 1.0,1.5,2.0 --out results/exp1_flip.json
+
+<span class="c"># clamp calibration grid against the hardware flip test (writes results/calib/summary.txt)</span>
+bash scripts/calibrate_clamp.sh
+
+<span class="c"># still renders of the industrial scene (paper figures)</span>
+~/isaacsim/python.sh scripts/render_preview.py --views wide,valve,close --robot docked
+
+<span class="c"># gripper kinematics only (plain Python, no Isaac Sim)</span>
+python3 avm/gripper_geom.py</pre>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 9. BIBTEX ===================== -->
+<section id="bibtex">
+  <div class="wrap">
+    <span class="eyebrow">Cite</span>
+    <h2>BibTeX</h2>
+    <div class="code">
+      <button class="copy" type="button" data-copy="bibtex-code"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button>
+<pre id="bibtex-code">@article{kuruppuarachchige2026aerialvalve,
+  title   = {Dock, Lock, and Turn: A Passive Pipe-Docking Aerial Manipulator for Valve Operation and Its Open Isaac Sim Digital Twin},
+  author  = {Kuruppu Arachchige, Sasanka and Niyagama, Wudith W. and Maleesha, A. K. K. and Lalitharathne, Thilina Dulantha},
+  journal = {arXiv preprint arXiv:XXXX.XXXXX},
+  year    = {2026}
+}</pre>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ===================== 10. FOOTER ===================== -->
+<footer>
+  <div class="wrap cols">
+    <div>
+      <h3>Acknowledgements</h3>
+      <p>This work was carried out at the Department of Mechanical Engineering, University of Moratuwa, Sri Lanka. We thank the department for laboratory space, workshop support and flight-test facilities.</p>
+    </div>
+    <div>
+      <h3>License</h3>
+      <p>Code and CAD are released under the GNU GPL v3.0. Images and videos on this page are &copy; the authors; please cite the paper if you use them.</p>
+      <p>Static page, no trackers.</p>
+    </div>
+  </div>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Image viewer">
+  <button type="button" id="lightbox-close" aria-label="Close">&times;</button>
+  <img id="lightbox-img" src="data:," alt="">
+  <p id="lightbox-cap"></p>
+</dialog>
+</body>
+</html>
