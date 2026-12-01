@@ -22,7 +22,7 @@ keywords:
   - digital twin
 preferred-citation:
   type: article
-  title: "Dock, Lock, and Turn: A Passive Pipe-Docking Aerial Manipulator for Valve Operation and Its Open Isaac Sim Digital Twin"
+  title: "Dock, Lock, and Turn: Passive Pipe Docking for Aerial Valve Manipulation"
   authors:
     - family-names: "Kuruppu Arachchige"
       given-names: "Sasanka"
@@ -32,5 +32,5 @@ preferred-citation:
       given-names: "A. K. K."
     - family-names: "Lalitharathne"
       given-names: "Thilina Dulantha"
-  journal: "arXiv preprint arXiv:XXXX.XXXXX"
+  journal: "arXiv preprint"
   year: 2026

@@ -3,7 +3,7 @@
 Open, reproducible NVIDIA **Isaac Sim 6.0.1** reproduction of the aerial manipulator in
 
 > S. Kuruppu Arachchige, W. W. Niyagama, A. K. K. Maleesha, T. D. Lalitharathne,
-> *Dock, Lock, and Turn: A Passive Pipe-Docking Aerial Manipulator for Valve Operation and Its Open Isaac Sim Digital Twin* (arXiv, 2026).
+> *Dock, Lock, and Turn: Passive Pipe Docking for Aerial Valve Manipulation* (arXiv, 2026).
 
 A 3.3 kg hexacopter lands on a 90 mm pipe, where two **passive, load-actuated crossed-arm clamps**
 lock it to the pipe without any clamping actuator. It then turns a valve handwheel with a
@@ -147,9 +147,9 @@ CITATION.cff         citation metadata
 
 ```bibtex
 @article{kuruppu2026docklockturn,
-  title   = {Dock, Lock, and Turn: A Passive Pipe-Docking Aerial Manipulator for Valve Operation and Its Open Isaac Sim Digital Twin},
+  title   = {Dock, Lock, and Turn: Passive Pipe Docking for Aerial Valve Manipulation},
   author  = {Kuruppu Arachchige, Sasanka and Niyagama, Wudith W. and Maleesha, A. K. K. and Lalitharathne, Thilina Dulantha},
-  journal = {arXiv preprint arXiv:XXXX.XXXXX},
+  journal = {arXiv preprint},
   year    = {2026}
 }
 ```
