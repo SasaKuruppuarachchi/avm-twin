@@ -1,0 +1,28 @@
+__pycache__/
+.venv/
+*.pyc
+
+# run logs (Isaac Sim kit logs contain machine-specific absolute paths)
+logs/
+results/*.log
+
+# debug / probe runs, not used by the paper
+results/calib/*probe*.json
+results/calib/dbg.json
+results/exp*_probe*.json
+results/missions/
+results/smoke/
+
+# regenerated procedurally at run time (avm/textures.py, avm/usd_station.py:aruco_png)
+assets/textures/
+
+# SolidCraft batch files written by assets/cad/build_scripts/*.py
+assets/cad/build_scripts/out/
+
+# rendered clips (scripts/render_clips.py, make_figures.py) when no external media dir is set
+results/clips/
+*.mp4
+*.partial.mp4
+
+# internal development / hand-over log
+docs/PROGRESS.md

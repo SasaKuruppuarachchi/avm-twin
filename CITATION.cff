@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper below."
+title: "AVM-Twin: Isaac Sim digital twin of a passive pipe-docking aerial valve manipulator"
+type: software
+license: GPL-3.0-only
+repository-code: "https://github.com/SasaKuruppuarachchi/avm-twin"
+url: "https://sasakuruppuarachchi.github.io/avm-twin/"
+authors:
+  - family-names: "Kuruppu Arachchige"
+    given-names: "Sasanka"
+  - family-names: "Niyagama"
+    given-names: "Wudith W."
+  - family-names: "Maleesha"
+    given-names: "A. K. K."
+  - family-names: "Lalitharathne"
+    given-names: "Thilina Dulantha"
+keywords:
+  - aerial manipulation
+  - valve turning
+  - passive gripper
+  - Isaac Sim
+  - digital twin
+preferred-citation:
+  type: article
+  title: "Dock, Lock, and Turn: A Passive Pipe-Docking Aerial Manipulator for Valve Operation and Its Open Isaac Sim Digital Twin"
+  authors:
+    - family-names: "Kuruppu Arachchige"
+      given-names: "Sasanka"
+    - family-names: "Niyagama"
+      given-names: "Wudith W."
+    - family-names: "Maleesha"
+      given-names: "A. K. K."
+    - family-names: "Lalitharathne"
+      given-names: "Thilina Dulantha"
+  journal: "arXiv preprint arXiv:XXXX.XXXXX"
+  year: 2026

@@ -1,0 +1,83 @@
+{
+ "spec_mm": {
+  "PIVOT_Y": 46.0,
+  "L1": 140.0,
+  "S_GRIP": 63.0,
+  "S_MAX": 66.0,
+  "SLOT_Y": [
+   70.0,
+   102.0
+  ],
+  "PIN_D": 5.0,
+  "SADDLE_BELOW_PIN": 97.0,
+  "SADDLE_R": 45.0,
+  "SADDLE_CHORD": 46.0,
+  "PIPE_R": 45.0,
+  "JAW_CLOSED": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    13.0,
+    -45.0
+   ],
+   [
+    20.0,
+    -80.0
+   ],
+   [
+    -7.0,
+    -116.6
+   ]
+  ],
+  "JAW_PAD_INSET": [
+   3.7,
+   9.8
+  ],
+  "BRACKET": {
+   "top_z": 120.0,
+   "top_half_w": 30.0,
+   "bottom_z": -6.0,
+   "bottom_half_w": 56.0,
+   "thickness": 3.0
+  },
+  "TUBE20": {
+   "z0": 120.0,
+   "z1": 235.0,
+   "d": 20.0
+  },
+  "STEM16": {
+   "d": 16.0,
+   "length": 200.0
+  },
+  "MOUNT": {
+   "z0": 195.0,
+   "z1": 280.0,
+   "half_w": 72.0,
+   "hole_z": 257.0,
+   "hole_y": 50.0,
+   "hole_d": 16.0,
+   "thickness": 30.0
+  },
+  "WING": {
+   "half_span": 104.0,
+   "z_bottom": -10.0,
+   "z_top": 40.0,
+   "thickness": 8.0
+  },
+  "SLIDER_BAR": {
+   "half_w": 21.0,
+   "thickness": 16.0
+  },
+  "ARM_T": 8.0,
+  "ARM_W": 14.0,
+  "CLAMP_SPACING": 242.0,
+  "MOUNT_TO_CG": 70.0,
+  "units": "mm",
+  "pipe_centre_z_gripped": -79.0,
+  "mount_hole_above_pipe": 336.0,
+  "dock_height_cg": 406.0
+ },
+ "notes": "Passive landing-gripper geometry, digitised from the original CAD drawing (Images/Gripper.jpg, 1:1,\nchecked against the 20 mm CF tube and the saddle curvature on the 90 mm pipe) and the bench photo\n(Images/Gripper_real.jpg).\n\nClamp frame C (millimetres here, metres in `spec()`): origin on the slider axis at the height of the two\narm pivots; y lateral (jaw closing direction), z up, x along the pipe.\n\nMechanism (crossed-arm, pin-in-slot):\n  * mount + 20 mm CF tube + aluminium bracket = one rigid body fixed to the airframe;\n  * two arm pivots on the bracket's lower corners at (+-PIVOT_Y, 0);\n  * slider (16 mm CF stem + lattice bar + concave saddle + slotted wing piece) translates along z by s\n    (s = 0 released, s ~= 63 mm gripped); its wing carries two horizontal slots at height z = s;\n  * each arm pivots at (+-PIVOT_Y, 0); its upper end pin (length L1 from the pivot) runs in the slot on the\n    OPPOSITE side (arms cross); its lower part is the curved jaw on its own side.\n  Constraint:  sin(phi) = s / L1, phi = elevation of the pivot->pin segment. Jaw rotation = phi.\n"
+}

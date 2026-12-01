@@ -1,0 +1,29 @@
+{
+ "args": {
+  "mode": "docked",
+  "torques": "0.5",
+  "mast": 0.075,
+  "wind": 0.3,
+  "xoff": 0.015,
+  "out": "results/exp4_xoff_0.015.json"
+ },
+ "trials": [
+  {
+   "mode": "docked",
+   "tau": 0.5,
+   "success": true,
+   "turned_rad": 6.291015556568297,
+   "time": 0.9999999999999787,
+   "max_tilt_deg": 0.18885365158779777,
+   "max_dyaw_deg": 0.003292855136744682,
+   "max_dpos_m": 0.002291720326008702,
+   "yaw_sat_mean": 0.0,
+   "yaw_sat_max": 0.0,
+   "rotor_energy_J": 0.0,
+   "turner_energy_J": 6.004137700796124,
+   "total_energy_J": 12.004137700795997,
+   "mean_power_W": 12.004137700796253,
+   "t_engage_window": 0.0
+  }
+ ]
+}

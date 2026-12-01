@@ -1,0 +1,11 @@
+# The simulation runs with NVIDIA Isaac Sim 6.0.1's bundled Python (~/isaacsim/python.sh), which already
+# provides everything it imports (numpy, OpenCV 4.13 headless incl. aruco/AprilTag, matplotlib, pxr/omni).
+# Do NOT pip-install these into Isaac Sim's Python.
+#
+# This file is only for regenerating the figures and LaTeX macros from the shipped JSON results
+# in a plain Python >= 3.10 environment (no Isaac Sim needed):
+#   python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+#   .venv/bin/python scripts/make_figures.py --no-video
+numpy>=1.24
+matplotlib>=3.7
+pillow>=9.0          # optional: shrinks the project-page PNGs
