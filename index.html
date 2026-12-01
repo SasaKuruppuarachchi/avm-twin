@@ -3,15 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dock, Lock, and Turn</title>
+  <title>AVM-Twin: Dock, Lock, and Turn</title>
   <meta name="description" content="A docking-first aerial manipulator: a hexacopter lands on a pipe, self-locks with a passive touchdown-actuated gripper, and turns a valve on a mechanically anchored body. Hardware prototype plus a calibrated Isaac Sim digital twin.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0d0f13" media="(prefers-color-scheme: dark)">
   <!-- Social cards: replace with absolute URLs once the GitHub Pages address is known -->
-  <meta property="og:title" content="Dock, Lock, and Turn: A Passive Pipe-Docking Aerial Manipulator for Valve Operation and Its Open Isaac Sim Digital Twin">
+  <meta property="og:title" content="AVM-Twin | Dock, Lock, and Turn: Passive Pipe Docking for Aerial Valve Manipulation">
   <meta property="og:description" content="Docking-first aerial manipulation: land, passively self-lock on the pipe, then turn the valve.">
-  <meta property="og:image" content="assets/img/teaser_poster.jpg">
+  <meta property="og:image" content="https://sasakuruppuarachchi.github.io/avm-twin/assets/img/teaser_poster.jpg">
+  <meta property="og:url" content="https://sasakuruppuarachchi.github.io/avm-twin/">
+  <link rel="canonical" href="https://sasakuruppuarachchi.github.io/avm-twin/">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='21' r='8' fill='%238c96a2'/%3E%3Cpath d='M9 4 L23 4 M16 4 L16 12 M8 12 L24 12 M9 12 C5 18 6 25 11 28 M23 12 C27 18 26 25 21 28' stroke='%23cf2785' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -39,7 +41,7 @@
 
 <nav class="topnav" aria-label="Sections">
   <div class="wrap">
-    <a class="brand" href="#top">Aerial Valve Manipulator</a>
+    <a class="brand" href="#top">AVM-Twin</a>
     <ul>
       <li><a href="#overview">Overview</a></li>
       <li><a href="#concept">Concept</a></li>
@@ -48,6 +50,8 @@
       <li><a href="#guidance">Guidance</a></li>
       <li><a href="#results">Results</a></li>
       <li><a href="#real">Real world</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#awards">Awards</a></li>
       <li><a href="#reproduce">Reproduce</a></li>
       <li><a href="#bibtex">BibTeX</a></li>
     </ul>
@@ -59,7 +63,7 @@
 <header class="hero" id="top">
   <div class="wrap">
     <span class="venue">arXiv preprint &middot; 2026</span>
-    <h1><span class="hl">Dock, Lock, and Turn</span>: A Passive Pipe-Docking Aerial Manipulator for Valve Operation and Its Open Isaac Sim Digital Twin</h1>
+    <h1><span class="hl">Dock, Lock, and Turn</span>: Passive Pipe Docking for Aerial Valve Manipulation</h1>
     <p class="authors">
       <span>Sasanka Kuruppu Arachchige</span>
       <span>Wudith W. Niyagama</span>
@@ -69,9 +73,8 @@
     <p class="affil">Department of Mechanical Engineering, University of Moratuwa, Sri Lanka</p>
 
     <div class="btns">
-      <!-- TODO: replace XXXX.XXXXX with the arXiv id -->
-      <a class="btn" href="https://arxiv.org/abs/XXXX.XXXXX"><svg aria-hidden="true"><use href="#i-paper"/></svg>Paper <span class="tag">arXiv</span></a>
-      <!-- TODO: replace with the public code repository -->
+      <!-- TODO: when the arXiv id exists, link https://arxiv.org/abs/<id> here -->
+      <a class="btn" href="#bibtex" aria-disabled="true" title="arXiv link coming soon"><svg aria-hidden="true"><use href="#i-paper"/></svg>Paper <span class="tag">arXiv: coming soon</span></a>
       <a class="btn" href="https://github.com/SasaKuruppuarachchi/avm-twin"><svg aria-hidden="true"><use href="#i-github"/></svg>Code</a>
       <a class="btn" href="#video"><svg aria-hidden="true"><use href="#i-video"/></svg>Video</a>
       <a class="btn ghost" href="#bibtex"><svg aria-hidden="true"><use href="#i-bib"/></svg>BibTeX</a>
@@ -414,6 +417,52 @@
   </div>
 </section>
 
+<!-- ===================== 7b. GALLERY ===================== -->
+<section id="gallery">
+  <div class="wrap">
+    <span class="eyebrow">2018&ndash;2019 prototype</span>
+    <h2>Gallery</h2>
+    <p class="lead">The original hardware project at the University of Moratuwa, supervised by Dr Thilina Lalitharathne (from the <a href="https://sasakuruppuarachchi.github.io/projects:%20robotic/2019/01/17/development-of-an-aerial-manipulator.html">2019 project post</a>).</p>
+    <div class="grid g2" style="margin-top:24px">
+      <figure>
+        <div class="media r4x3"><img class="zoomable" src="assets/img/gallery/team_with_prototype.jpg" alt="The project team holding the prototype" loading="lazy" width="960" height="720"></div>
+        <figcaption><b>The team</b> with the prototype at the University of Moratuwa.</figcaption>
+      </figure>
+      <figure>
+        <div class="media r4x3"><img class="zoomable" src="assets/img/gallery/exhibition.jpg" alt="Project exhibition stand" loading="lazy" width="960" height="468" style="object-position: 60% 50%"></div>
+        <figcaption><b>Project exhibition</b> with the prototype and the live vision demo.</figcaption>
+      </figure>
+    </div>
+    <figure style="margin-top:22px">
+      <div class="media contain" style="aspect-ratio: 972 / 237"><img class="zoomable" src="assets/img/gallery/pad_precision_landing.jpg" alt="Four frames of marker-based precision landing on a flat pad" loading="lazy" width="972" height="237"></div>
+      <figcaption><b>Precision landing on a flat pad</b> with hardware algorithm A: marker detected, descending, yaw alignment, landing.</figcaption>
+    </figure>
+    <figure style="margin:22px auto 0; max-width:720px">
+      <div class="media contain" style="aspect-ratio: 949 / 360"><img class="zoomable" src="assets/img/gallery/onboard_apriltag_views.jpg" alt="Onboard camera views with a detected AprilTag" loading="lazy" width="949" height="360"></div>
+      <figcaption><b>Onboard view.</b> AprilTag detections from the downward Pi camera during descent.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ===================== 7c. AWARDS ===================== -->
+<section id="awards">
+  <div class="wrap">
+    <span class="eyebrow">Recognition</span>
+    <h2>Awards</h2>
+    <p class="lead">We gratefully acknowledge the recognition this project received: the <b>Institution Project Award 2019</b> of the Institution of Mechanical Engineers (IMechE) and the <b>Mobil Award 2019</b> for the best mechanical engineering project at the University of Moratuwa.</p>
+    <div class="grid g2" style="margin-top:24px">
+      <figure>
+        <div class="media contain" style="aspect-ratio: 1400 / 710"><img class="zoomable" src="assets/img/awards/imeche_institution_project_award_2019.jpg" alt="IMechE Institution Project Award 2019 certificate and medal" loading="lazy" width="1400" height="710"></div>
+        <figcaption><b>IMechE Institution Project Award 2019.</b> Awarded by the Institution of Mechanical Engineers to Sasanka Kuruppu Arachchige for this project.</figcaption>
+      </figure>
+      <figure>
+        <div class="media contain" style="aspect-ratio: 960 / 540"><img class="zoomable" src="assets/img/awards/mobil_award_2019.jpg" alt="Mobil Award 2019 presented at the University of Moratuwa awards ceremony" loading="lazy" width="960" height="540"></div>
+        <figcaption><b>Mobil Award 2019.</b> Best Mechanical Engineering Project 2019, presented at the University of Moratuwa awards ceremony.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
 <!-- ===================== 8. REPRODUCE ===================== -->
 <section id="reproduce">
   <div class="wrap">
@@ -427,7 +476,7 @@
     </ul>
     <div class="code">
       <button class="copy" type="button" data-copy="repro-code"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button>
-<pre id="repro-code"><span class="c"># clone (TODO: replace with the public repository)</span>
+<pre id="repro-code"><span class="c"># clone</span>
 git clone https://github.com/SasaKuruppuarachchi/avm-twin.git && cd avm-twin
 
 <span class="c"># full autonomous mission: approach, AprilTag guidance on rendered images, passive docking, valve turn, release</span>
@@ -458,9 +507,9 @@ python3 avm/gripper_geom.py</pre>
     <div class="code">
       <button class="copy" type="button" data-copy="bibtex-code"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button>
 <pre id="bibtex-code">@article{kuruppuarachchige2026aerialvalve,
-  title   = {Dock, Lock, and Turn: A Passive Pipe-Docking Aerial Manipulator for Valve Operation and Its Open Isaac Sim Digital Twin},
+  title   = {Dock, Lock, and Turn: Passive Pipe Docking for Aerial Valve Manipulation},
   author  = {Kuruppu Arachchige, Sasanka and Niyagama, Wudith W. and Maleesha, A. K. K. and Lalitharathne, Thilina Dulantha},
-  journal = {arXiv preprint arXiv:XXXX.XXXXX},
+  journal = {arXiv preprint},
   year    = {2026}
 }</pre>
     </div>

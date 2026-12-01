@@ -1,4 +1,4 @@
-# Project page: Dock, Lock, and Turn
+# Project page: AVM-Twin (Dock, Lock, and Turn)
 
 Static GitHub Pages site. It has no build step and no framework, and nothing loads from a CDN. It is one HTML page with one stylesheet and one small script, and all icons are inline SVG.
 
